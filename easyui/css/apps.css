@@ -1,0 +1,141 @@
+body {
+    /*font-family:verdana,helvetica,arial,sans-serif;*/
+    /*font-family:Arial,Helvetica,sans-serif;*/
+    font-family:Verdana,Helvetica,Arial,sans-serif;
+    font-size:10px;
+    padding:0px; 
+    margin:0;
+    overflow:hidden;
+}
+/* css easyui modified */
+.lines-both .datagrid-body td{
+
+}
+.lines-no .datagrid-body td{
+    border-right:1px dotted transparent;
+    border-bottom:1px dotted transparent;
+}
+.lines-right .datagrid-body td{
+    border-bottom:1px dotted transparent;
+}
+.lines-bottom .datagrid-body td{
+    border-right:1px dotted transparent;
+}
+
+.datagrid-header-inner{
+    float: left;
+    width: 10000px;
+}
+.datagrid-header-row{
+    font-weight: bold;
+    height: 35px;
+    color: #4c3000;
+}
+.tabs-tool {
+    position: absolute;
+    bottom: 0;
+    padding: 1px;
+    overflow: hidden;
+    border:  0px;
+    border-bottom: 1px;
+    border-style: solid;
+    border-color: #a19986;
+}
+/* csm style */
+.csm-form-title{
+    vertical-align: middle;
+    padding: 3px 10px 5px 7px; 
+    font-weight: bold;
+            
+    border-left:3px solid #ffab2e;
+    border-bottom:1px dotted #ddd;
+
+    background: -webkit-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: -moz-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: -o-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: linear-gradient(to right,#feeebd 0,#ffffff 100%);
+    background-repeat: repeat-y;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#feeebd,endColorstr=#ffffff,GradientType=1);
+
+    color: #6e6c65; 
+}
+.csm-form-input{
+    vertical-align: middle;
+    padding: 3px 0px 5px 0px; 
+    border-bottom:1px dotted #ddd;
+}
+.csm-form-act{
+    text-align: right;
+    padding-top: 5px;
+    padding-right: 5px;
+    padding-bottom: 5px;
+
+    border-left:3px solid #ddd;
+
+    background: -webkit-linear-gradient(left,#ddd 0,#ffffff 100%);
+    background: -moz-linear-gradient(left,#ddd 0,#ffffff 100%);
+    background: -o-linear-gradient(left,#ddd 0,#ffffff 100%);
+    background: linear-gradient(to right,#ddd 0,#ffffff 100%);
+    background-repeat: repeat-y;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ddd,endColorstr=#ffffff,GradientType=1);
+}
+
+.csm-view-title{
+    vertical-align: top;
+    padding: 2px 10px 2px 7px; 
+    font-weight: bold;
+            
+    border-left:3px solid #ffab2e;
+    border-bottom:1px dotted #ddd;
+
+    background: -webkit-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: -moz-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: -o-linear-gradient(left,#feeebd 0,#ffffff 100%);
+    background: linear-gradient(to right,#feeebd 0,#ffffff 100%);
+    background-repeat: repeat-y;
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#feeebd,endColorstr=#ffffff,GradientType=1);    
+
+    color: #6e6c65;         
+}
+.csm-view-text{
+    vertical-align: top;
+    padding: 2px 0px 2px 0px; 
+    border-bottom:1px dotted #ddd;
+}
+.csm-img{
+    border: 1px solid #feeebd;
+}
+
+
+.csm-list-box{
+            display: block;
+            margin-bottom: 10px;
+        }
+        .csm-list-title{
+            border-bottom: 1px solid #ffab2e;
+            font-weight: bold;
+            padding: 5px 2px;
+            margin-bottom: 2px;
+        }
+        .csm-list-content{
+            padding-left:0px;
+        }
+        .csm-list-item{
+            vertical-align: top;
+            padding: 2px 10px 2px 7px; 
+            
+            border-left:3px solid #ffab2e;
+            border-bottom:1px dotted #ddd;
+
+            background: -webkit-linear-gradient(left,#feeebd 0,#ffffff 100%);
+            background: -moz-linear-gradient(left,#feeebd 0,#ffffff 100%);
+            background: -o-linear-gradient(left,#feeebd 0,#ffffff 100%);
+            background: linear-gradient(to right,#feeebd 0,#ffffff 100%);
+            background-repeat: repeat-y;
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#feeebd,endColorstr=#ffffff,GradientType=1);            
+        }
+        .csm-list-text{
+            vertical-align: top;
+            padding: 2px 0px 2px 0px; 
+            border-bottom:1px dotted #ddd;
+        }

@@ -1,0 +1,69 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+class TutupTransaksiHarian extends CI_Controller
+{
+    public function __construct()
+    {
+        parent::__construct();
+        if (!$this->session->userdata('login')) {
+            redirect('login');
+        }
+        $this->load->model('model_samkel');
+        $this->load->helper('dzconf');
+        $this->dzconf = getConfDz();
+        date_default_timezone_set('Asia/Jakarta');
+
+    }
+    public function index()
+    {
+
+        $tglskrng = date('Y-m-d');
+
+        $kd_lokasi = $this->session->userdata('kd_lokasi');
+
+        $data_trn_induk = $this->model_samkel->cek_t_trnkb_induk_today($tglskrng, $kd_lokasi);
+
+        // $data_t_rkppnr_exist = $this->model_samkel->cek_t_rkppnr($tglskrng, $kd_lokasi);
+
+        $data = [
+            // 'is_today_t_rkppnr_exist' => $data_t_rkppnr_exist > 0,
+            'is_today_already_close' => $data_trn_induk > 0,
+        ];
+
+        $data_header['page_title'] = "Tutup Transaksi Harian";
+
+        $this->pub['config'] = $this->dzconf;
+        $this->pub['pagelevel'] = 'ZenixadminController_form_pickers';
+        $this->pub['header'] = $this->load->view('elements/header', $data_header, true);
+        $this->pub['sidebar'] = $this->load->view('elements/sidebar', null, true);
+        $this->pub['footer'] = $this->load->view('elements/footer', null, true);
+        $this->pub['scriptjs'] = $this->load->view('page/laporan/tutup_transaksi/js', $data, true);
+        $this->pub['content'] = $this->load->view('page/laporan/tutup_transaksi/index', $data, true);
+        $this->load->view('layout/default', $this->pub);
+    }
+
+    public function proses()
+    {
+        $tglskrng = date('Y-m-d');
+        $kd_lokasi = $this->session->userdata('kd_lokasi');
+        // $data_t_rkppnr = $this->model_samkel->data_t_rkppnr($tglskrng, $kd_lokasi);
+        $data_t_trnkb = $this->model_samkel->update_and_select_data_t_trnkb($tglskrng, $kd_lokasi);
+
+        // foreach ($data_t_rkppnr as $row) {
+        //     $this->model_samkel->insert_t_rkppr($row);
+        // }
+
+        foreach ($data_t_trnkb as $data) {
+            $data['kd_status'] = '9 ';
+            $opsen = $this->model_samkel->getDataOpsenByNoTrn($data['no_trn']);
+
+            $this->model_samkel->insert_t_opsen_induk($opsen);
+            $this->model_samkel->insert_t_trnkb_induk($data);
+        }
+
+        echo json_encode(['success' => true]);
+        exit;
+
+    }
+
+}

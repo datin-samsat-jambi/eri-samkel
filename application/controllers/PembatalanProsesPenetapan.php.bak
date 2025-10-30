@@ -1,0 +1,232 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+class PembatalanProsesPenetapan extends CI_Controller
+{
+    private $dzconf;
+    private $pub;
+    public function __construct()
+    {
+        parent::__construct();
+        if (!$this->session->userdata('login')) {
+            redirect('login');
+        }
+        $this->load->model('model_penetapan');
+        $this->load->model("model_penetapan_samsat_induk");
+        $this->load->helper('dzconf');
+        $this->dzconf = getConfDz();
+
+    }
+    public function index()
+    {
+        $data_header['page_title'] = "Pembatalan Proses Penetapan";
+        $this->pub['config'] = $this->dzconf;
+        $this->pub['pagelevel'] = 'ZenixadminController_form_element';
+        $this->pub['header'] = $this->load->view('elements/header', $data_header, true);
+        $this->pub['sidebar'] = $this->load->view('elements/sidebar', null, true);
+        $this->pub['footer'] = $this->load->view('elements/footer', null, true);
+
+        $this->pub['content'] = $this->load->view('page/pembatalan_proses_penetapan/index', null, true);
+        $this->load->view('layout/default', $this->pub);
+    }
+
+    public function cekdata()
+    {
+        $no_polisi = 'BH ' . $this->input->post('no_polisi') . ' ' . $this->input->post('seri');
+        $year = date("Y");
+        $t_trnkb = $this->model_penetapan->get_data_trnkb($year, $no_polisi)->row();
+        if (empty($t_trnkb)) {
+            $this->session->set_flashdata('gagal', 'Data transaksi tidak ditemukan');
+            redirect('pembatalanprosespendaftaran');
+        } else if ($t_trnkb->kd_status == 3) {
+            $this->session->set_flashdata('gagal', 'Kendaraan sudah melakukan pembayaran, proses selanjutnya adalah cetak notice');
+            redirect('pembatalanprosespendaftaran');
+        } else if ($t_trnkb->kd_status == 4) {
+            $this->session->set_flashdata('gagal', 'Kendaraan sudah melakukan cetak notice, proses selanjutnya adalah selesai');
+            redirect('pembatalanprosespendaftaran');
+        }
+
+        $t_wilayah = $this->model_penetapan->t_wilayah($t_trnkb->kd_wilayah)->row();
+        $t_plat = $this->model_penetapan->t_plat($t_trnkb->kd_plat)->row();
+        $t_bbm = $this->model_penetapan->t_bbm($t_trnkb->kd_bbm)->row();
+        $t_fungsikb = $this->model_penetapan->t_fungsikb($t_trnkb->kd_fungsi)->row();
+        $t_jen_milik = $this->model_penetapan->t_jen_milik($t_trnkb->kd_jen_milik)->row();
+        $t_progresif_induk = $this->model_penetapan_samsat_induk->t_progresif($no_polisi)->row();
+        if (isset($t_progresif_induk)) {
+            $progresif = $t_progresif_induk->no_urut;
+        } else {
+            $progresif = 1;
+        }
+        // echo '<pre>';
+        // print_r($t_jen_milik->nm_jen_milik);
+        // echo '</pre>';
+        // exit();
+
+        $pokok_bbnkb = [
+            'bbn1_pok' => $t_trnkb->bea_bbn1_pok,
+            'bbn2_pok' => $t_trnkb->bea_bbn2_pok,
+            'bbn_tgk1' => $t_trnkb->bea_bbn_tgk1,
+            'bbn_tgk2' => $t_trnkb->bea_bbn_tgk2,
+        ];
+
+        $denda_bbnkb = [
+            'bbn1_den' => $t_trnkb->bea_bbn1_den,
+            'bbn2_den' => $t_trnkb->bea_bbn2_den,
+            'bbn_den_tgk1' => $t_trnkb->bea_bbn_den1,
+            'bbn_den_tgk2' => $t_trnkb->bea_bbn_den2,
+        ];
+
+        $pokok_pkb = [
+            'pkb_pok' => $t_trnkb->bea_pkb_pok,
+            'pkb_tgk1' => $t_trnkb->bea_pkb_tgk1,
+            'pkb_tgk2' => $t_trnkb->bea_pkb_tgk2,
+            'pkb_tgk3' => $t_trnkb->bea_pkb_tgk3,
+            'pkb_tgk4' => $t_trnkb->bea_pkb_tgk4,
+            'pkb_tgk5' => $t_trnkb->bea_pkb_tgk5,
+        ];
+
+        $denda_pkb = [
+            'pkb_den' => $t_trnkb->bea_pkb_den,
+            'pkb_den_tgk1' => $t_trnkb->bea_pkb_den1,
+            'pkb_den_tgk2' => $t_trnkb->bea_pkb_den2,
+            'pkb_den_tgk3' => $t_trnkb->bea_pkb_den3,
+            'pkb_den_tgk4' => $t_trnkb->bea_pkb_den4,
+            'pkb_den_tgk5' => $t_trnkb->bea_pkb_den5,
+        ];
+
+        $pokok_swd = [
+            'swd_pok' => $t_trnkb->bea_swdkllj_pok,
+            'swd_tgk1' => $t_trnkb->bea_swdkllj_tgk1,
+            'swd_tgk2' => $t_trnkb->bea_swdkllj_tgk2,
+            'swd_tgk3' => $t_trnkb->bea_swdkllj_tgk3,
+            'swd_tgk4' => $t_trnkb->bea_swdkllj_tgk4,
+        ];
+
+        $denda_swd = [
+            'swd_den' => $t_trnkb->bea_swdkllj_den,
+            'swd_den_tgk1' => $t_trnkb->bea_swdkllj_den1,
+            'swd_den_tgk2' => $t_trnkb->bea_swdkllj_den2,
+            'swd_den_tgk3' => $t_trnkb->bea_swdkllj_den3,
+            'swd_den_tgk4' => $t_trnkb->bea_swdkllj_den4,
+        ];
+        $pokok_iwkbu = 0;
+        $denda_iwkbu = 0;
+
+        // echo '<pre>';
+        // print_r($pokok_pkb);
+        // echo array_sum($pokok_pkb);
+        // print_r($denda_pkb);
+        // echo array_sum($denda_pkb);
+        // echo '</pre>';
+        // exit();
+        $total_pokok = array_sum($pokok_bbnkb) + array_sum($pokok_pkb) + array_sum($pokok_swd) + $t_trnkb->bea_adm_stnk + $t_trnkb->bea_plat_nomor + $pokok_iwkbu;
+        $total_denda = array_sum($denda_bbnkb) + array_sum($denda_pkb) + array_sum($denda_swd) + $denda_iwkbu;
+        $t_trf_swd = $this->model_penetapan_samsat_induk->t_trf_swd($t_trnkb->kd_trf_swdkllj)->row();
+        $data = [
+            'no_polisi' => $no_polisi, //
+            'no_trn' => $t_trnkb->no_trn, //
+            'tg_daftar' => $t_trnkb->tg_daftar, //
+            'tg_faktur' => $t_trnkb->tg_faktur, //
+            'nm_pemilik' => $t_trnkb->nm_pemilik, //
+            'al_pemilik' => $t_trnkb->al_pemilik, //
+            'nm_wilayah' => $t_wilayah->nm_wilayah,
+            'nm_jenis_kb' => $t_trnkb->nm_jenis_kb, //
+            'warna_kb' => $t_trnkb->warna_kb,
+            'jumlah_roda' => $t_trnkb->jumlah_roda, //
+            'jumlah_org' => $t_trnkb->jumlah_org, //
+            'nm_merek_kb' => $t_trnkb->nm_merek_kb, //
+            'nm_model_kb' => $t_trnkb->nm_model_kb, //
+            'th_buatan' => $t_trnkb->th_buatan, //
+            'th_rakitan' => $t_trnkb->th_rakitan, //
+            'jumlah_cc' => $t_trnkb->jumlah_cc, //
+            'no_chasis' => $t_trnkb->no_chasis,
+            'no_mesin' => $t_trnkb->no_mesin,
+            'nm_plat' => $t_plat->nm_plat, //
+            'nm_bbm' => $t_bbm->nm_bbm, //
+            'nm_fungsi' => $t_fungsikb->nm_fungsi, //
+            'nm_jen_milik' => $t_jen_milik->nm_jen_milik, //
+            'tg_awal_pkb' => $t_trnkb->tg_awal_pkb, //
+            'tg_akhir_pkb_yl' => $t_trnkb->tg_akhir_pkb,
+            'tg_akhir_pkb_baru' => $t_trnkb->tg_akhir_pkb,
+            'tg_akhir_jr' => $t_trnkb->tg_akhir_jr, //
+            'tg_akhir_swdkllj' => $t_trnkb->tg_akhir_jr, //
+            'pokok_bbnkb' => array_sum($pokok_bbnkb),
+            'denda_bbnkb' => array_sum($denda_bbnkb),
+            'pokok_pkb' => array_sum($pokok_pkb),
+            'denda_pkb' => array_sum($denda_pkb),
+            'denda_swd' => array_sum($denda_swd),
+            'pokok_swd' => array_sum($pokok_swd),
+            'adm_stnk' => $t_trnkb->bea_adm_stnk,
+            'adm_tnkb' => $t_trnkb->bea_plat_nomor,
+            'pokok_iwkbu' => 0,
+            'denda_iwkbu' => 0,
+            'total_pokok' => $total_pokok,
+            'total_denda' => $total_denda,
+            'total_seluruh' => $total_pokok + $total_denda,
+        ];
+
+        $data_header['page_title'] = "Pembatalan Proses Penetapan";
+        $this->pub['config'] = $this->dzconf;
+        $this->pub['pagelevel'] = 'ZenixadminController_form_element';
+        $this->pub['header'] = $this->load->view('elements/header', $data_header, true);
+        $this->pub['sidebar'] = $this->load->view('elements/sidebar', null, true);
+        $this->pub['footer'] = $this->load->view('elements/footer', null, true);
+        $this->pub['scriptjs'] = $this->load->view('page/pembatalan_proses_penetapan/js', null, true);
+        $this->pub['content'] = $this->load->view('page/pembatalan_proses_penetapan/detail', $data, true);
+        $this->load->view('layout/default', $this->pub);
+
+    }
+    public function batalkanPenetapan()
+    {
+
+        $no_polisi = $this->input->post('no_polisi');
+        $no_trn = $this->input->post('no_trn');
+
+        // echo $no_polisi;
+        // echo "<br>";
+        // echo $no_trn;
+        // die();
+        $updatedData = [
+            'no_trn' => $this->input->post('no_trn'),
+            'kd_status' => "1",
+            'bea_bbn1_pok' => 0,
+            'bea_bbn1_den' => 0,
+            'bea_bbn2_pok' => 0,
+            'bea_bbn2_den' => 0,
+            'bea_pkb_pok' => 0,
+            'bea_pkb_den' => 0,
+            'bea_pkb_tgk1' => 0,
+            'bea_pkb_den1' => 0,
+            'bea_pkb_tgk2' => 0,
+            'bea_pkb_den2' => 0,
+            'bea_pkb_tgk3' => 0,
+            'bea_pkb_den3' => 0,
+            'bea_pkb_tgk4' => 0,
+            'bea_pkb_den4' => 0,
+            'bea_pkb_tgk5' => 0,
+            'bea_pkb_den5' => 0,
+            'bea_swdkllj_pok' => 0,
+            'bea_swdkllj_den' => 0,
+            'bea_swdkllj_tgk1' => 0,
+            'bea_swdkllj_den1' => 0,
+            'bea_swdkllj_tgk2' => 0,
+            'bea_swdkllj_den2' => 0,
+            'bea_swdkllj_tgk3' => 0,
+            'bea_swdkllj_den3' => 0,
+            'bea_swdkllj_tgk4' => 0,
+            'bea_swdkllj_den4' => 0,
+            'bea_adm_stnk' => 0,
+            'bea_plat_nomor' => 0,
+        ];
+        // echo '<pre>';
+        // print_r($updatedData);
+        // echo '</pre>';
+        $updatedDataLog = [
+            'no_trn' => $this->input->post('no_trn'),
+            'kd_status' => "0",
+        ];
+        $this->model_penetapan->perbarui_data_trnkb($updatedData);
+        $this->model_penetapan->perbarui_data_log_trn($updatedDataLog);
+        $this->session->set_flashdata('info', 'Berhasil membatalkan penetapan');
+        redirect('pembatalanprosespenetapan');
+    }
+}

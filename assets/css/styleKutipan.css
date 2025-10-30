@@ -1,0 +1,90 @@
+* {
+	margin: 0;
+	padding: 0;
+}
+
+html,
+body {
+	max-width: 8.5in;
+	max-height: 3in;
+	margin: 5px;
+	box-sizing: border-box;
+	font-size: 12px;
+}
+
+.container {
+	position: relative;
+	text-align: center;
+}
+
+table,
+td,
+th {
+	/* border: 1px solid #ddd; */
+	/* text-align:  left; */
+	vertical-align: top;
+	text-transform: uppercase;
+}
+
+table {
+	border-collapse: collapse;
+	/* max-width:  8.5in; */
+}
+
+th,
+td {
+	padding: 1px 2px;
+	white-space: nowrap;
+}
+
+.tabel-kb {
+	/* margin-top: 1cm; */
+	width: 7.6cm;
+	height: 3.5cm;
+	text-align: left;
+}
+
+.kiri {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.kanan {
+	position: absolute;
+	left: 11cm;
+	top: 0;
+}
+
+.tabel-jumlah {
+	width: 9cm;
+	text-align: right;
+}
+
+.tabel-tanggal {
+	padding: 0;
+	text-align: left;
+}
+
+.tabel-tanggal > td {
+	padding: 0 0.5cm;
+}
+
+.tabel-petugas {
+	width: 9cm;
+	text-align: center;
+}
+
+.tabel-petugas > td {
+	padding: 0 0.5cm;
+	text-align: center;
+}
+
+p {
+	text-align: left;
+}
+
+.tgl-cetak {
+	width: 8in;
+	text-align: right;
+}
